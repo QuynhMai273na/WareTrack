@@ -5,7 +5,7 @@
 # chạy bằng user thường. Ít gói hơn = ít lỗ hổng hơn (Trivy quét image này trong CI).
 
 # Node 24 LTS (Krypton). Node 25+ không còn kèm Corepack — đổi major thì kiểm tra bước `corepack enable`
-FROM node:24.21-bookworm-slim AS build
+FROM node:24.23-bookworm-slim AS build
 
 # Prisma engine cần OpenSSL
 RUN apt-get update && apt-get install -y --no-install-recommends openssl ca-certificates \
@@ -31,7 +31,7 @@ RUN pnpm --filter @waretrack/api --prod deploy /out \
   && cp -r apps/api/dist /out/dist \
   && cd /out && node_modules/.bin/prisma generate
 
-FROM node:24.21-bookworm-slim AS runtime
+FROM node:24.23-bookworm-slim AS runtime
 
 # Cập nhật bản vá bảo mật của Debian; bỏ npm / corepack / yarn đi kèm image gốc — API không dùng khi chạy
 RUN apt-get update && apt-get upgrade -y \
